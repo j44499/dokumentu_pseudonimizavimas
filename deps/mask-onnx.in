@@ -1,0 +1,5 @@
+# Masking box environment for the ONNX model (.venv-mask-onnx; the Windows build): no PyTorch, no transformers.
+# The model must be a folder with model.onnx, tokenizer.json and config.json (see maskcore/boxes/mask/detect.py).
+onnxruntime==1.32.0
+tokenizers==0.23.3
+numpy

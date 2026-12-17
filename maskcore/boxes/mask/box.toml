@@ -1,0 +1,9 @@
+# Masking box: texts in (JSON), the spans to hide out. PyTorch and our private model live only here.
+environment = "mask"                      # .venv-mask314 (deps/mask.lock)
+start = { script = "main.py" }
+cpu_seconds = 300
+network = "none"
+read = ["MASK_MODEL"]                     # its detection code (detect.py) is in its own folder
+write = []
+sandbox = true
+reads_only_listed = true                  # user files (/Users) unreadable except the folders above

@@ -1,0 +1,12 @@
+# Extraction box: reads one untrusted file (email, PDF, Word, ...) and returns its text as JSON.
+# One short-lived process per file.
+environment = "app"                       # the main program's own environment (deps/app.lock)
+start = { module = "maskcore.boxes.extract.main" }
+cpu_seconds = 240                         # large PDFs; OCR is not done here
+file_size_mb = 256                        # largest file it may write (its answer)
+memory_mb = 2048                          # enforced on Linux only (macOS ignores this limit)
+network = "none"
+read = ["CODE", "LT_DICT"]                # the masking core's code (it imports maskcore.shared) and the dictionary
+write = []                                # only its own temporary folder
+sandbox = true
+reads_only_listed = true                  # user files (/Users) unreadable except the folders above

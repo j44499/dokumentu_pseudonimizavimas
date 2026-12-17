@@ -1,0 +1,8 @@
+# OCR box: page bytes in, text per page out. Surya starts llama.cpp's server as its own child, in this box.
+environment = "ocr"                       # .venv-surya (deps/ocr.lock)
+start = { script = "main.py" }
+network = "loopback"                      # only Surya <-> llama-server on this computer
+read = ["SURYA_MODELS", "LLAMA_CPP"]
+write = ["SYSTEM_CACHE"]                  # the system's per-user cache folder (macOS: /private/var/folders)
+sandbox = true
+reads_only_listed = true                  # user files (/Users) unreadable except the folders above

@@ -1,0 +1,42 @@
+# Builds the portable Windows program (packaging/windows/build.py) and its MSIX for the Store
+# (packaging/windows/msix.py) and puts both in the release "windows-test".
+# Started by hand (Actions -> Windows build -> Run workflow).
+name: Windows build
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "MSIX version (four numbers, the last 0; higher than the one in the Store)"
+        default: "1.0.0.0"
+permissions:
+  contents: write  # to publish the ZIP as a release file
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Models (release models-v1; its SHA-256 is checked by the build)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download models-v1 --pattern models-v1.zip --dir build-in
+      - name: Launcher
+        shell: cmd
+        run: |
+          for /f "usebackq delims=" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath`) do call "%%i\VC\Auxiliary\Build\vcvars64.bat"
+          rc /nologo /fo build-in\launcher.res packaging\windows\launcher.rc
+          cl /nologo /O2 /utf-8 /W4 /WX packaging\windows\launcher.c build-in\launcher.res /Fobuild-in\launcher.obj /Fe:build-in\launcher.exe /link /SUBSYSTEM:WINDOWS user32.lib
+      - name: Build and check
+        run: python packaging/windows/build.py build-out build-in/models-v1.zip build-in/launcher.exe
+      - name: MSIX
+        run: python packaging/windows/msix.py build-out ${{ inputs.version }}
+      - name: Publish the ZIP and the MSIX (release windows-test, replaced on each build)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete windows-test --yes --cleanup-tag 2>$null
+          $global:LASTEXITCODE = 0
+          gh release create windows-test build-out/Dokumentu-pseudonimizavimas-windows-x64.zip build-out/Dokumentu-pseudonimizavimas-${{ inputs.version }}-x64.msix --prerelease --title "Windows test build" --notes "Portable build of ${{ github.sha }} for testing. Unzip, open the folder, run 'Dokumentų pseudonimizavimas.exe'. The MSIX is unsigned: it is for the Store (Partner Center), it does not install by itself."

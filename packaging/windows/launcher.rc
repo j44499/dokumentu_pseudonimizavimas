@@ -1,0 +1,2 @@
+// The launcher's icon (maskapp/static/app.ico, made from icon.svg by make_icon.py).
+1 ICON "..\\..\\maskapp\\static\\app.ico"

@@ -1,0 +1,58 @@
+# Units: a short number (1-3 digits) stays visible only when one of these follows it
+# ("per 30 dienų", "30 vnt.", "10 (dešimt) darbo dienų", "1 846,20 EUR"). Any other short number
+# that the model marks stays hidden, so house, flat and room numbers never show.
+# One word per line; # starts a comment. Inflected forms match automatically (diena = dienų = dienas).
+# Write abbreviations without the dot.
+
+# Time
+diena
+d
+darbo
+kalendorinė
+savaitė
+mėnuo
+mėnesis
+mėn
+metai
+m
+valanda
+val
+minutė
+min
+h
+kartas
+
+# Money
+euras
+eur
+ct
+centas
+€
+$
+
+# Quantity and measure
+vnt
+egz
+kompl
+pak
+kg
+g
+t
+l
+ml
+km
+m2
+m3
+cm
+mm
+proc
+procentas
+žmogus
+asmuo
+lapas
+puslapis
+dalis
+
+# Other forms that do not share a stem
+žmonės
+asmenys

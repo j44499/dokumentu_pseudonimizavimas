@@ -1,0 +1,172 @@
+# Words and phrases the masking never hides. One per line; # starts a comment.
+# Abbreviations (2-6 capital letters: VDI, ANK) are kept only where written exactly so: by their stem
+# they would match words (VERT = Vertė, a company).
+# Inflected forms match automatically (Vykdytojas = Vykdytojui = Vykdytojo).
+# A phrase is kept only where all its words stand together.
+# Names of laws ("... įstatymas", "... kodeksas") are kept by a rule in mask.py.
+
+# Contract roles and terms
+Vykdytojas
+Užsakovas
+Šalis
+Sutartis
+Užsakymas
+Paslauga
+Svetainė
+Parašas
+Pirkėjas
+Pardavėjas
+Tiekėjas
+Nuomotojas
+Nuomininkas
+Darbdavys
+Darbuotojas
+Ieškovas
+Atsakovas
+Pareiškėjas
+Kreditorius
+Skolininkas
+Priedas
+Įstatymas
+
+# Companies and roles in them (user, 2026-12-17: "Įmonės" and "Direktorius" were masked in a claim letter)
+Įmonė
+Bendrovė
+Direktorius
+Vadovas
+Savininkas
+Valdytojas
+Akcininkas
+Steigėjas
+Įgaliotinis
+
+# Common short words (the model sometimes marks them)
+ar
+ir
+bei
+o
+kad
+su
+iš
+į
+per
+už
+be
+prie
+dėl
+
+# Country
+Lietuva
+Lietuvos Respublika
+LR
+
+# Public bodies (most authorities come from mask-public.txt, generated from the register)
+Valstybinė duomenų apsaugos inspekcija
+Valstybinė mokesčių inspekcija
+Valstybinė vartotojų teisių apsaugos tarnyba
+Lietuvos statistikos departamentas
+Statistikos departamentas
+Registrų centras
+Sodra
+Lietuvos bankas
+Lietuvos Respublikos teismai
+Lietuvos Aukščiausiasis Teismas
+Lietuvos apeliacinis teismas
+apygardos teismas
+apylinkės teismas
+teismas
+antstolis
+notaras
+Antstolių rūmai
+Notarų rūmai
+Valstybinio socialinio draudimo fondo valdyba
+Valstybinė darbo inspekcija
+VDI
+Socialinės apsaugos ir darbo ministerija
+SADM
+VSDFV
+VMI
+Inspektorius
+Užimtumo tarnyba
+Lietuvos Respublikos Seimas
+Seimo kanceliarija
+Seimo kontrolierius
+Vyriausybė
+prokuratūra
+Generalinė prokuratūra
+policija
+Policijos departamentas
+policijos komisariatas
+Finansinių nusikaltimų tyrimo tarnyba
+FNTT
+Specialiųjų tyrimų tarnyba
+STT
+Valstybės sienos apsaugos tarnyba
+VSAT
+VVTAT
+VDAI
+Ryšių reguliavimo tarnyba
+RRT
+Valstybinė energetikos reguliavimo taryba
+VERT
+Valstybės vaiko teisių apsaugos ir įvaikinimo tarnyba
+Darbo ginčų komisija
+DGK
+Valstybinė maisto ir veterinarijos tarnyba
+VMVT
+Lietuvos advokatūra
+advokatūra
+savivaldybė
+miesto savivaldybė
+rajono savivaldybė
+savivaldybės administracija
+ligonių kasa
+Teritorinė ligonių kasa
+Valstybinė ligonių kasa
+Neįgalumo ir darbingumo nustatymo tarnyba
+Valstybinė kelių transporto inspekcija
+Valstybės įmonė Registrų centras
+Juridinių asmenų registras
+Nekilnojamojo turto registras
+Turto bankas
+Valstybės kontrolė
+apygardos administracinis teismas
+Vilniaus apygardos administracinis teismas
+Lietuvos vyriausiasis administracinis teismas
+LAT
+LVAT
+Konstitucinis Teismas
+Europos Sąjungos Teisingumo Teismas
+ESTT
+Europos Žmogaus Teisių Teismas
+EŽTT
+
+# Laws by their abbreviation
+ANK
+DK
+CK
+CPK
+BK
+BPK
+ABTĮ
+
+# Legal forms: the name after them is still hidden, the form itself says nothing about who
+UAB
+AB
+MB
+VšĮ
+IĮ
+KB
+ŽŪB
+
+# Form field labels
+Gatvė
+Namas
+Butas
+Miestas
+Rajonas
+Gyvenvietė
+Pavadinimas
+Pav.
+# Not "A. s." or "b. k.": the list ignores case and dots, so they would also keep a person's
+# initials (A. S.) visible. Left to the user to show in the Žymės panel.

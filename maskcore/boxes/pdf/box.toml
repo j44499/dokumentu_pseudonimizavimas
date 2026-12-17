@@ -1,0 +1,10 @@
+# PDF box: an untrusted PDF in, the text of each page out (pdfium); no network.
+environment = "app"                       # the program's own environment (deps/app.lock): pypdfium2
+start = { script = "main.py" }
+cpu_seconds = 300
+file_size_mb = 64                         # largest file it may write (its answer: text)
+network = "none"
+read = []
+write = []                                # only its own temporary folder
+sandbox = true
+reads_only_listed = true                  # user files (/Users) unreadable except the folders above

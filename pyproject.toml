@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dokumentu-pseudonimizavimas"
+version = "0.1.0"
+description = "Lithuanian document pseudonymisation on your own computer: names, codes and addresses replaced with placeholders, and restored."
+readme = "README.md"
+license = "AGPL-3.0-only"
+requires-python = ">=3.12"
+dependencies = [
+  "pypdf>=6,<7",          # PDF text and hidden text (extraction box)
+  "olefile>=0.47,<0.48",  # Word 97-2003 .doc containers (text is read by our own code)
+  "pypdfium2>=5.15.2,<6", # PDFium: PDF text (pdf box)
+  "phonenumbers>=9,<10",  # Google's libphonenumber: phone numbers in masking
+  "spylls>=0.1.7,<0.2",   # Lithuanian dictionary: scores PDF text layers
+]
+
+[project.optional-dependencies]
+app = ["pywebview>=6.2.1,<7"]  # the window (macOS WebKit, Windows Edge WebView2)
+dev = ["pytest", "pytest-xdist>=3,<4"]
+
+[project.scripts]
+dokumentu-pseudonimizavimas = "maskapp.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["maskcore*", "maskapp*"]
+
+[tool.setuptools.package-data]
+"maskcore" = ["*.txt", "boxes/*/box.toml"]
+"maskapp" = ["static/*"]
+
+[tool.pytest.ini_options]
+addopts = "-n auto"

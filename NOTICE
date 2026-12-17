@@ -1,0 +1,20 @@
+Dokumentų pseudonimizavimas
+Copyright (C) 2026 easy8
+
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU Affero General
+Public License, version 3, as published by the Free Software Foundation (see LICENSE). It comes with no warranty.
+The masking model published with the releases is under the same licence.
+
+It uses these components, under their own licences:
+
+  pypdf            BSD-3-Clause      PDF text
+  pypdfium2/PDFium BSD-3-Clause, Apache-2.0   PDF text
+  olefile          BSD-2-Clause      Word 97-2003 files
+  phonenumbers     Apache-2.0        phone numbers (Google libphonenumber)
+  spylls           MIT               Lithuanian dictionary lookups
+  ispell-lt        BSD-style         Lithuanian dictionary (https://github.com/ispell-lt/ispell-lt)
+  pywebview        BSD-3-Clause      the window (with bottle MIT, proxy-tools, pyobjc MIT, pythonnet MIT)
+  PyTorch          BSD-3-Clause      the masking model's runtime
+  transformers     Apache-2.0        the masking model's runtime (with tokenizers, safetensors Apache-2.0)
+  LT-NER-modernBERT Apache-2.0       the base of the masking model (VSSA)
+  Python           PSF License
